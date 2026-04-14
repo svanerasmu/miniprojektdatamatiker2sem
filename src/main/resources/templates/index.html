@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Wishlist</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Velkommen til Wishlist</h1>
+
+    <p>Opret en bruger eller log ind for at se dine ønskesedler.</p>
+
+    <h2>Opret bruger</h2>
+    <form action="/opret-bruger" method="post">
+        <label for="name">Navn:</label>
+        <input type="text" id="name" name="name" required>
+        <button type="submit">Opret bruger</button>
+    </form>
+
+    <h2>Log ind</h2>
+    <form action="/login" method="post">
+        <label for="loginName">Navn:</label>
+        <input type="text" id="loginName" name="name" required>
+        <button type="submit">Log ind</button>
+    </form>
+</div>
+
+</body>
+</html>

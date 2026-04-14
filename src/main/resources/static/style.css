@@ -1,0 +1,140 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+/* Container centrerer siden og giver luft */
+.container {
+    max-width: 800px;
+    margin: 50px auto; /* lidt mere luft oppe/nede */
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* Gør formularer lidt smallere hvis nødvendigt */
+.form-container {
+    max-width: 700px;
+}
+
+h1, h2, h3 {
+    color: #333;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.owner {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+/* Actions (knapper) */
+.actions {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Links som knapper */
+.button-link {
+    display: inline-block;
+    padding: 10px 16px;
+    margin-right: 10px;
+    background-color: #0077cc;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.button-link:hover {
+    background-color: #005fa3;
+}
+
+.button-link.secondary {
+    background-color: #777;
+}
+
+.button-link.secondary:hover {
+    background-color: #555;
+}
+
+/* Formular layout */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* vigtig: giver luft mellem felter */
+    max-width: 500px;
+}
+
+/* Labels */
+label {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Placeholder tekst */
+input::placeholder {
+    color: #888;
+}
+
+/* To kolonner (fx pris + link) */
+.row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.col {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* Wish cards */
+.wish-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background-color: #fafafa;
+}
+
+.wish-card p {
+    margin: 8px 0;
+}
+
+/* Links */
+a {
+    color: #0077cc;
+}
+
+/* Knapper */
+button {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background-color: #cc3333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+button:hover {
+    background-color: #a82828;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Min side</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Min side</h1>
+
+    <p>
+        Logget ind som: <strong th:text="${user.name}">Bruger</strong>
+    </p>
+
+    <div class="actions">
+        <a class="button-link" href="/opret-onskeliste">Opret ønskeliste</a>
+        <a class="button-link secondary" href="/logout">Log ud</a>
+    </div>
+
+    <h2>Mine ønskesedler</h2>
+
+    <div th:if="${#lists.isEmpty(wishlists)}">
+        <p>Du har ingen ønskesedler endnu.</p>
+    </div>
+
+    <ul>
+        <li th:each="wishlist : ${wishlists}">
+            <a th:href="@{/wishlist/{id}(id=${wishlist.id})}" th:text="${wishlist.title}">Ønskeliste</a>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>

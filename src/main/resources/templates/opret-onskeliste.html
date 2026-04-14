@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Opret ønskeliste</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Opret ønskeliste</h1>
+
+    <form action="/opret-onskeliste" method="post">
+        <label for="title">Titel:</label>
+        <input type="text" id="title" name="title" required>
+
+        <button type="submit">Opret</button>
+    </form>
+
+    <div class="actions">
+        <a class="button-link secondary" href="/home">Tilbage</a>
+    </div>
+</div>
+
+</body>
+</html>

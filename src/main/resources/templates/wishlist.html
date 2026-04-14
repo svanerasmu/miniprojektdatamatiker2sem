@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ønskeliste</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1 th:text="${wishlist.title}">Ønskeliste</h1>
+
+    <div class="actions">
+        <a class="button-link" th:href="@{/tilfoej-onske/{id}(id=${wishlist.id})}">Tilføj ønske</a>
+        <a class="button-link secondary" href="/home">Tilbage til mine ønskesedler</a>
+    </div>
+
+    <h2>Ønsker</h2>
+
+    <div th:if="${#lists.isEmpty(wishlist.wishes)}">
+        <p>Der er ingen ønsker endnu.</p>
+    </div>
+
+    <div th:each="wish : ${wishlist.wishes}" class="wish-card">
+        <h3 th:text="${wish.name}">Ønske navn</h3>
+
+        <p>
+            <strong>Beskrivelse:</strong>
+            <span th:text="${wish.description}">Beskrivelse</span>
+        </p>
+
+        <p>
+            <strong>Pris:</strong>
+            <span th:text="${#numbers.formatDecimal(wish.price, 1, 2) + ' kr'}">0.00 kr</span>
+        </p>
+
+        <p>
+            <strong>Link:</strong>
+            <a th:href="${wish.link}" target="_blank">Se produkt</a>
+        </p>
+
+        <form th:action="@{/slet-onske/{wishId}/{wishlistId}(wishId=${wish.id}, wishlistId=${wishlist.id})}"
+              method="post">
+            <button type="submit">Slet</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
